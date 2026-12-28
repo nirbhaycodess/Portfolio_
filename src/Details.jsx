@@ -5,6 +5,7 @@ import profile from "./assets/profile.png";
 import projectImage1 from "./assets/projects/project1.jpg";
 import projectImage2 from "./assets/projects/project2.jpg";
 import projectImage3 from "./assets/projects/project3.jpg";
+import projectImage4 from "./assets/projects/project4.jpg";
 
 export const personalDetails = {
   name: "Nirbhay Yadav",
@@ -243,10 +244,10 @@ export const requireRole = (...allowedRoles) => (req, res, next) => {
     role: "System Architect & Full-Stack Lead",
     summary:
       "Smart India Hackathon 2026 concept and system architecture focused on structured packaging inspection and automated recommendation workflows — framing operational inputs cleanly into explainable packaging decisions.",
-    techstack: ["System Design", "AI/ML Workflow", "Inspection Pipeline", "Decision Logic", "API Design"],
-    previewLink: null,
-    githubLink: "https://github.com/nirbhaycodess",
-    repoLabel: "github.com/nirbhaycodess",
+    techstack: ["System Design", "AI/ML Workflow", "OCR", "FastAPI", "Oracle Cloud"],
+    previewLink: "https://packinspect.vercel.app/login",
+    githubLink: "https://github.com/nirbhaycodess/SIH034",
+    repoLabel: "github.com/nirbhaycodess/SIH034",
     highlights: [
       "Problem framing converting ambiguous packaging requirements into structured inspection criteria and constraint inputs.",
       "End-to-end recommendation workflow separating ingestion, visual/attribute inspection, rule scoring, and human-readable output.",
@@ -346,6 +347,16 @@ export const projectDetails = [
     techstack: "React, Tailwind CSS, Three.js",
     previewLink: "https://nirbhay-dev.vercel.app",
     githubLink: "https://github.com/nirbhaycodess/Portfolio_",
+  },
+  {
+    slug: "packinspect",
+    title: "PackInspect",
+    image: projectImage4,
+    description:
+      "PackInspect streamlines audits of packaged-product labels against India's Legal Metrology Rules. Upload a package image to extract declarations with OCR, review compliance checks and violations, and generate inspection reports. The backend uses FastAPI and an Ollama-hosted Hermes 3 AI agent on Oracle Cloud.",
+    techstack: "React, TypeScript, OCR, FastAPI, Ollama (Hermes 3), Oracle Cloud",
+    previewLink: "https://packinspect.vercel.app/login",
+    githubLink: "https://github.com/nirbhaycodess/SIH034",
   },
 ];
 
