@@ -1,130 +1,244 @@
-import React, { useEffect, useState } from "react";
-import { socialMediaUrl } from "../Details";
-import leetcodeIcon from "../assets/leetcode-256px.png";
-import linkedinImg from "../assets/linkedin.png";
-import instagramImg from "../assets/instagram.png";
+import React, { useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa6";
+import { SiLeetcode } from "react-icons/si";
+import { personalDetails, socialMediaUrl } from "../Details";
 
-function Header() {
-  const [isDark, setIsDark] = useState(() => {
-    try {
-      const stored = localStorage.getItem("theme");
-      if (stored) return stored === "dark";
-      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    } catch {
-      return false;
-    }
-  });
-  const { linkedin, github, leetcode, instagram } = socialMediaUrl;
+const NAV_ITEMS = [
+  { href: "#projects", label: "Work" },
+  { href: "#stack", label: "Stack" },
+  { href: "#dsa-log", label: "DSA Log" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
 
-  const linkHoverClass = "transition-colors duration-200 hover-gradient";
-
-  useEffect(() => {
-    try {
-      const root = document.documentElement;
-      if (isDark) {
-        root.classList.add("dark");
-        localStorage.setItem("theme", "dark");
-      } else {
-        root.classList.remove("dark");
-        localStorage.setItem("theme", "light");
-      }
-    } catch (e) {
-      // ignore
-    }
-  }, [isDark]);
-
-  const toggleTheme = () => setIsDark((s) => !s);
+function Header({
+  isDark,
+  onToggleTheme,
+  motionEnabled,
+  onToggleMotion,
+  onOpenPalette,
+  onOpenInquiry,
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="container mx-auto md:flex justify-between py-2 max-width">
-      <div className="flex justify-between items-center py-2 md:py-10">
-        <div className="ml-2 md:-ml-4">
-          <button onClick={toggleTheme} aria-label="Toggle theme" className="inline-flex items-center justify-center rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-800">
+    <header className="sticky top-0 z-40 w-full max-w-full border-b border-slate-200/80 dark:border-[#222630]/80 bg-[#F8F9FA]/90 dark:bg-[#0A0B0D]/90 backdrop-blur-md">
+      <div className="max-width flex h-16 items-center justify-between gap-2 sm:gap-4">
+        {/* Brand */}
+        <a
+          href="#home"
+          className="inline-flex min-h-11 items-center gap-2 font-primary text-sm font-semibold tracking-tight text-slate-900 dark:text-[#F3F4F6] shrink-0"
+        >
+          <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+          <span>nirbhay.dev</span>
+        </a>
+
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-slate-600 dark:text-[#A1A7B3] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#14171D] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={personalDetails.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-slate-600 dark:text-[#A1A7B3] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#14171D] transition-colors"
+          >
+            Resume ↗
+          </a>
+        </nav>
+
+        {/* Actions — guaranteed 44x44px minimum touch targets */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Desktop quick social icons */}
+          <div className="hidden lg:flex items-center gap-1 mr-1">
+            <a
+              href={socialMediaUrl.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub (@nirbhaycodess)"
+              title="GitHub (@nirbhaycodess)"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-slate-500 dark:text-[#A1A7B3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#14171D] transition-colors"
+            >
+              <FaGithub className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={socialMediaUrl.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-slate-500 dark:text-[#A1A7B3] hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-[#14171D] transition-colors"
+            >
+              <FaLinkedin className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={socialMediaUrl.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram (@nirbhay.yadav_)"
+              title="Instagram (@nirbhay.yadav_)"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-slate-500 dark:text-[#A1A7B3] hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-100 dark:hover:bg-[#14171D] transition-colors"
+            >
+              <FaInstagram className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            aria-label="Open command palette"
+            title="Command Palette (Cmd/Ctrl+K)"
+            className="hidden sm:inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] bg-white dark:bg-[#111318] px-2.5 text-xs font-mono text-slate-500 dark:text-[#A1A7B3] hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
+          >
+            ⌘K
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleMotion}
+            aria-label={motionEnabled ? "Disable motion and 3D canvas" : "Enable motion and 3D canvas"}
+            title={motionEnabled ? "3D & Motion: On" : "3D & Motion: Off"}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] bg-white dark:bg-[#111318] text-slate-600 dark:text-[#A1A7B3] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition-colors"
+          >
+            <span className="text-[11px] font-mono font-semibold">
+              {motionEnabled ? "3D" : "2D"}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Light mode" : "Dark mode"}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] bg-white dark:bg-[#111318] text-slate-600 dark:text-[#A1A7B3] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition-colors"
+          >
             {isDark ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-yellow-300">
-                <path d="M6.76 4.84l-1.8-1.79L3.17 4.84l1.79 1.8 1.8-1.8zM1 13h3v-2H1v2zm10-9h2V1h-2v3zm7.04 1.05l1.79-1.8-1.79-1.79-1.8 1.79 1.8 1.8zM20 11v2h3v-2h-3zM12 6a6 6 0 100 12 6 6 0 000-12zm0 10a4 4 0 110-8 4 4 0 010 8zM4.24 19.16l1.8-1.8-1.8-1.79-1.79 1.79 1.79 1.8zM18.36 19.16l1.79-1.79-1.79-1.8-1.8 1.8 1.8 1.79zM11 23h2v-3h-2v3z" />
-              </svg>
+              <Sun className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-gray-700">
-                <path d="M21.64 13A9 9 0 1111 2.36 7 7 0 0021.64 13z" />
-              </svg>
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenInquiry("internship")}
+            className="hidden sm:inline-flex min-h-11 items-center rounded-md bg-slate-900 dark:bg-[#F3F4F6] px-4 text-sm font-medium text-white dark:text-[#0A0B0D] hover:opacity-90 transition-opacity"
+          >
+            Inquire
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+            className="inline-flex md:hidden min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] bg-white dark:bg-[#111318] text-slate-700 dark:text-[#F3F4F6]"
+          >
+            {menuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      <nav className={`block text-center md:flex justify-between`}>
-        <ul className="flex justify-center items-center space-x-6 order-first md:order-last md:space-x-5 md:mr-5">
-          <li>
-            <a href={github} target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full p-1 transition-transform hover:scale-105 hover:bg-gradient hover:opacity-90">
-              <svg
-                className="dark:fill-light-heading fill-dark-heading"
-                width="30"
-                height="30"
-                viewBox="0 0 30 30"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M15 0C6.7125 0 0 6.7125 0 15C0 21.6375 4.29375 27.2437 10.2563 29.2313C11.0063 29.3625 11.2875 28.9125 11.2875 28.5188C11.2875 28.1625 11.2688 26.9813 11.2688 25.725C7.5 26.4188 6.525 24.8062 6.225 23.9625C6.05625 23.5312 5.325 22.2 4.6875 21.8438C4.1625 21.5625 3.4125 20.8687 4.66875 20.85C5.85 20.8313 6.69375 21.9375 6.975 22.3875C8.325 24.6562 10.4812 24.0187 11.3438 23.625C11.475 22.65 11.8688 21.9937 12.3 21.6187C8.9625 21.2437 5.475 19.95 5.475 14.2125C5.475 12.5813 6.05625 11.2313 7.0125 10.1813C6.8625 9.80625 6.3375 8.26875 7.1625 6.20625C7.1625 6.20625 8.41875 5.8125 11.2875 7.74375C12.4875 7.40625 13.7625 7.2375 15.0375 7.2375C16.3125 7.2375 17.5875 7.40625 18.7875 7.74375C21.6562 5.79375 22.9125 6.20625 22.9125 6.20625C23.7375 8.26875 23.2125 9.80625 23.0625 10.1813C24.0188 11.2313 24.6 12.5625 24.6 14.2125C24.6 19.9688 21.0938 21.2437 17.7563 21.6187C18.3 22.0875 18.7688 22.9875 18.7688 24.3937C18.7688 26.4 18.75 28.0125 18.75 28.5188C18.75 28.9125 19.0312 29.3813 19.7812 29.2313C22.759 28.2259 25.3465 26.3121 27.1796 23.7592C29.0127 21.2063 29.9991 18.1429 30 15C30 6.7125 23.2875 0 15 0Z"
-                />
-              </svg>
+      {/* Accessible Mobile Drawer / Menu */}
+      {menuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-slate-200 dark:border-[#222630] bg-[#F8F9FA] dark:bg-[#0A0B0D] px-5 py-4 space-y-1"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base text-slate-700 dark:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#14171D]"
+            >
+              {item.label}
             </a>
-          </li>
-          <li>
-            <a href={linkedin} target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full p-1 transition-transform hover:scale-105 hover:bg-gradient hover:opacity-90">
-              <img src={linkedinImg} alt="LinkedIn" className="w-[30px] h-[30px] object-contain" />
-            </a>
-          </li>
-          <li>
-            <a href={leetcode} target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full p-1 transition-transform hover:scale-105 hover:bg-gradient hover:opacity-90">
-              <img src={leetcodeIcon} alt="LeetCode" className="w-[30px] h-[30px] object-contain" />
-            </a>
-          </li>
-          <li>
-            <a href={instagram} target="_blank" rel="noreferrer noopener" className="inline-flex items-center justify-center rounded-full p-1 transition-transform hover:scale-105 hover:bg-gradient hover:opacity-90">
-              <img src={instagramImg} alt="Instagram" className="w-[30px] h-[30px] object-contain" />
-            </a>
-          </li>
-        </ul>
+          ))}
+          <a
+            href={personalDetails.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 items-center rounded-md px-3 text-base text-slate-700 dark:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#14171D]"
+          >
+            Resume ↗
+          </a>
 
-        <ul className="dark:text-light-content font-medium mt-4 grid grid-cols-3 gap-x-6 gap-y-3 justify-items-center md:flex md:flex-row md:items-center md:space-x-8 md:mt-0 md:justify-end md:mr-10">
-          <li>
-            <a href="#home" className={linkHoverClass}>
-              Home
+          <div className="pt-3 flex items-center gap-2 border-t border-slate-200 dark:border-[#222630]">
+            <a
+              href={socialMediaUrl.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] text-slate-700 dark:text-[#F3F4F6]"
+            >
+              <FaGithub className="h-4 w-4" aria-hidden="true" />
             </a>
-          </li>
-          <li>
-            <a href="#projects" className={linkHoverClass}>
-              Projects
+            <a
+              href={socialMediaUrl.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] text-slate-700 dark:text-[#F3F4F6]"
+            >
+              <FaLinkedin className="h-4 w-4" aria-hidden="true" />
             </a>
-          </li>
+            <a
+              href={socialMediaUrl.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] text-slate-700 dark:text-[#F3F4F6]"
+            >
+              <FaInstagram className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={socialMediaUrl.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 dark:border-[#222630] text-slate-700 dark:text-[#F3F4F6]"
+            >
+              <SiLeetcode className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
 
-          <li>
-            <a href="#about" className={linkHoverClass}>
-              About
-            </a>
-          </li>
-          <li>
-            <a href="#technologies" className={linkHoverClass}>
-              Skills
-            </a>
-          </li>
-
-          <li>
-            <a href="#contact" className={linkHoverClass}>
-              Contact
-            </a>
-          </li>
-          <li>
-            <a href="https://docs.google.com/document/d/1Be1oPa24m73iAP7isVZEFyYMBhtxnuNRsrEHiWs9xp4/edit?tab=t.0" target="_blank" rel="noreferrer noopener" className={linkHoverClass}>
-              Resume
-            </a>
-          </li>
-        </ul>
-      </nav>
+          <div className="pt-2 flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenInquiry("internship");
+              }}
+              className="flex-1 min-h-11 rounded-md bg-slate-900 dark:bg-[#F3F4F6] text-sm font-medium text-white dark:text-[#0A0B0D]"
+            >
+              Inquire
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenPalette();
+              }}
+              className="min-h-11 min-w-11 rounded-md border border-slate-200 dark:border-[#222630] px-4 text-sm font-mono text-slate-600 dark:text-[#A1A7B3]"
+            >
+              ⌘K
+            </button>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
